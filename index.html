@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MaddeGöz — ToS / Sözleşme Tuzak Dedektörü</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-mark">M</span>
+        <div>
+          <strong>MaddeGöz</strong>
+          <small>YZM301 • Ödev 4 (ToS / Contract Trap Spotter)</small>
+        </div>
+      </div>
+      <span class="disclaimer-pill">Bu uygulama hukuki tavsiye vermez.</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card hero-card">
+      <h1>Sözleşmelerdeki riskli maddeleri birebir alıntıyla yakala.</h1>
+      <p>
+        Kullanım koşulları, gizlilik politikası veya abonelik metnini yapıştırın.
+        Sistem yalnızca orijinal metinde birebir geçen alıntıları doğrular;
+        <strong>prompt injection</strong> girişimlerini ayırıp yok sayar.
+      </p>
+      <div class="notice">
+        <strong>Yasal uyarı:</strong> Bu uygulama hukuki tavsiye vermez. Yalnızca
+        bilgilendirme amaçlı otomatik risk taraması yapar.
+      </div>
+      <div class="sample-row">
+        <button class="btn btn-secondary" data-sample="tos1">Örnek 1: Abonelik</button>
+        <button class="btn btn-secondary" data-sample="tos2">Örnek 2: Sosyal Medya</button>
+        <button class="btn btn-secondary" data-sample="injection">Örnek 3: Prompt Injection</button>
+        <button class="btn btn-secondary" data-sample="clean">Örnek 4: Temiz / Belirsiz</button>
+      </div>
+      <textarea id="tosInput" rows="8" placeholder="Kullanım koşulları veya gizlilik politikası metnini buraya yapıştırın..."></textarea>
+      <div class="actions">
+        <button id="analyzeBtn" class="btn btn-primary">Analiz Et</button>
+        <button id="jsonToggleBtn" class="btn btn-secondary">JSON Raporunu Göster</button>
+      </div>
+    </section>
+
+    <section id="reportSection" class="card" hidden>
+      <div class="report-head">
+        <div>
+          <span class="badge" id="riskLevelBadge">Risk</span>
+          <h2 id="riskScoreTitle">Risk Skoru: 0 / 100</h2>
+        </div>
+        <span class="meta-note" id="rejectedNote"></span>
+      </div>
+      <div id="injectionAlert" class="injection-alert" hidden></div>
+      <div id="findingsList" class="findings"></div>
+      <pre id="jsonOutput" class="json-box" hidden></pre>
+    </section>
+
+    <section class="card">
+      <h2>5 Gerçekçi Sözleşme Metni — Mini Eval Sonuçları</h2>
+      <p class="muted">
+        Deterministik kural motoru ve alıntı doğrulayıcı, <code>eval/tos-eval.mjs</code>
+        ile 5 örnek metin + 1 prompt injection senaryosu üzerinde ölçüldü.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Örnek Metin</th>
+              <th>Yakalanan</th>
+              <th>Kaçırılan</th>
+              <th>Yanlış Alarm</th>
+              <th>Injection Testi</th>
+            </tr>
+          </thead>
+          <tbody id="evalTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      MaddeGöz • Chrome Uzantısı (<code>extension/</code>) + Web Demo • Bu uygulama hukuki tavsiye vermez.
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
